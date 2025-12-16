@@ -1,5 +1,5 @@
 from django import forms
-from main.models import Vehicle
+from main_project.models import Vehicle
 
 class VehicleForm(forms.ModelForm):
     class Meta:

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Simple Bokeh Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.1.min.css">
+    <script src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.1.min.js"></script>
+
+    {{ script1|safe }}
+    {{ script2|safe }}
+    {{ script3|safe }}
+    {{ script4|safe }}
+    {{ script5|safe }}
+    {{ script6|safe }}
+
+</head>
+<body>
+
+<form method="GET" class="mb-5">
+    <label>Company:</label>
+    <select name="company2" onchange="this.form.submit()">
+        {% for c in companies2 %}
+            <option value="{{ c }}" {% if c == company2_filter %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+</form>
+
+{{ div1|safe }}
+
+<form method="GET" class="mb-5">
+    <label>Company:</label>
+    <select name="company">
+        {% for c in companies %}
+            <option value="{{ c }}" {% if c == company_filter %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Min Price:</label>
+    <input type="number" name="min_price" step="0.01" value="{{ min_price_filter|default:'' }}">
+
+    <button type="submit">
+        Apply Filters
+    </button>
+</form>
+
+
+{{ div2|safe }}
+{{ div3|safe }}
+{{ div4|safe }}
+{{ div5|safe }}
+
+<form method="GET" class="mb-5">
+    <label>Top Races:</label>
+    <input type="number" name="top_races" min="1" max="20" value="{{ top_races_filter }}">
+    <button type="submit" >
+        Apply Filters
+    </button>
+    {{ div6|safe }}
+</form>
+</body>
+</html>

@@ -6,7 +6,7 @@ import django
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "lab3.settings")
 django.setup()
 
-from main.repositories.repomanager import Repository_manager
+from main_project.repositories.repomanager import Repository_manager
 def main():
     repository_manager = Repository_manager()
     while True:

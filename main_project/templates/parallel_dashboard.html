@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Parallel DB Performance Test</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2 class="mb-4">Parallel Dashboard</h2>
+
+    <form method="get" class="form-inline mb-4">
+        <label class="mr-3 font-weight-bold"></label>
+
+        <label for="workers" class="mr-2">Threads:</label>
+        <input type="text" name="workers" id="workers" class="form-control mr-3"
+               value="{{ current_employees }}" placeholder="Наприклад: 2,4,8">
+
+        <button type="submit" > test</button>
+    </form>
+
+    <hr>
+
+    <div class="mb-5">
+        {{ graph_total|safe }}
+    </div>
+
+    <div class="mb-5">
+        {{ graph_avg|safe }}
+    </div>
+
+    <div >
+        {{ df|safe }}
+    </div>
+</div>
+
+</body>
+</html>

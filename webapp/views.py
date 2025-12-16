@@ -1,4 +1,4 @@
-from main.models import Vehicle
+from main_project.models import Vehicle
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, UpdateView, DeleteView, DetailView, ListView

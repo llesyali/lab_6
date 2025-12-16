@@ -11,8 +11,6 @@
 <p><strong>Type:</strong> {{ vehicle.type }}</p>
 <p><strong>Seats:</strong> {{ vehicle.place_amount }}</p>
 
-<a href="{% url 'vehicle_update' vehicle.pk %}">Edit</a>
-
 <form method="post" action="{% url 'vehicle_delete' vehicle.pk %}">
     {% csrf_token %}
     <button type="submit">Delete</button>
